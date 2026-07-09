@@ -1,0 +1,62 @@
+<p>viewall-emp works!</p>
+<div class="container">
+    <app-header></app-header>
+</div> 
+
+<div class="container-fluid" >
+    <div class="row">
+        <div class="col-4" style="text-align: center;" *ngFor="let item of empdata;index as i">
+            <br>
+  <div class="container">
+    <div class="row">
+      <div class="col">
+            <div class="center scroll">
+              <div class="card myrgb " style="width:400px">
+                
+                 
+                <div class="card-body ">
+                  <div class="card imgcard center" #imgdiv >
+                    <img src="http://localhost:8090/employee/get-img/{{item.empId}}"  alt="upload image">
+                    
+                  </div>
+                  <h4 class="card-title">{{item.empName}} </h4>
+                  <div class="card-text">
+                    <h5 style="text-align: center;">
+                    <label for="">Status:</label> &nbsp;  
+                     <span [ngClass]="{
+                        'badge':true,
+                        'badge-pill':true,
+                        'badge-success':item.status.toLowerCase() == 'active',
+                        'badge-warning':item.status.toLowerCase()=='inactive',
+                        'badge-danger':item.status.toLowerCase()=='suspended'
+                         }" style="padding: 10px;" >{{item.status}}</span>
+                
+                        </h5> 
+                      <span>Phone No. :: {{item.empMob}} </span><br>
+                      <span>Department :: {{item.department}} </span><br>
+
+                      <span> <strong>Email :: {{item.emailId}} </strong> </span><br>
+                      <span> <strong>Created By :: {{item.createdBy}} </strong> </span><br>
+                      <span> <strong>Created Date :: {{item.createdDate | date}} </strong> </span><br>
+                      <span> <strong>Updated By :: {{item.updatedBy}} </strong> </span><br>
+                      <span> <strong>Upadated Date :: {{item.createdDate | date}} </strong> </span><br>
+
+                      <span> <strong>Country Name :: {{item.country.cName}} </strong> </span><br>
+                  </div>
+                 
+                 <button class="btn btn-primary"
+                  (click)="OnUpdate()">Update Employee</button> 
+                 <button routerLink="/home" class="btn btn-warning">Home</button>
+
+                 
+          
+            </div>
+            
+      </div>
+
+    </div>
+</div>
+           
+        </div>
+    </div>
+</div>

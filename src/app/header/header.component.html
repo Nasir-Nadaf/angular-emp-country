@@ -1,0 +1,38 @@
+<p>header works!</p>
+
+
+<div class="row" style="margin-top: 10px">
+    <div class="col" style="flex: content;">
+      <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        
+        <button mat-button [matMenuTriggerFor]="menu" style="color: azure;"><mat-icon style="color: white">list 
+        </mat-icon>menu</button>
+        <mat-menu #menu="matMenu">
+        <button mat-menu-item><a class="navbar-brand" style="color: black" routerLink="/home">
+          Employee Work Force</a></button>
+        <button mat-menu-item><a (click)="onLogout()"
+          style="cursor: pointer; font-weight: bold; color:black"
+          class="nav-item nav-link"
+          ><mat-icon>exit_to_app</mat-icon>exit</a ></button>
+        </mat-menu>
+        
+  
+        <a class="navbar-brand" style="color: white" routerLink="/home">
+          Employee Work Force</a>
+  
+        <div class="collapse navbar-collapse">
+          <div class="navbar-nav ml-auto">
+            <span  class="nav-item nav-link"
+              style="font-weight: bold; color: whitesmoke"
+              >Hi Welcome {{ username }} </span
+            >&nbsp;
+            <a (click)="onLogout()"
+              style="cursor: pointer; font-weight: bold; color: whitesmoke"
+              class="nav-item nav-link"
+              ><mat-icon>exit_to_app</mat-icon>exit</a >
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  

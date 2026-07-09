@@ -1,0 +1,87 @@
+
+
+
+<div class="container">
+    <app-header></app-header>
+    <div class="row">
+        <div class="col">
+            <br>
+
+            <div class="container">
+                <div class="row">
+                    <div style="border: 1px solid;">
+                        select excell file 
+                        <input type="file" (change)="fileSelcted($event)">
+                        <button class="btn btn-success" (click)="onUpload()">upload file</button><br>
+                        {{isfileupload}}
+                    </div>
+                    <button class="btn btn-success" routerLink="/addemployee">Add Employee</button>
+                    <button class="btn btn-warning" (click)="onUpdate(popUp)"> Update employee</button>
+                    <div>
+                        download emp data in excel file
+                        <a href="http://localhost:8090/employee/download-sheet">
+                            <mat-icon style="cursor:pointer;">get_app</mat-icon><br>
+                        </a>                         
+                    </div>
+                
+                </div>
+                
+                
+
+            </div>
+            <br>
+            <ng-template #popUp >
+                <app-udateemp [parentdata]="empobj"></app-udateemp>
+                <button class="btn btn-danger" (click)="modalRef.hide()"
+                style="margin-bottom: 8px;margin-right: 8px;">Cancel</button>
+            </ng-template>
+            <div>
+                {{isdelete}}
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>action</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Creatated Date</th>
+                            <th>Creatated By</th>
+                            <th>Updatated Date</th>
+                            <th>Updatated By</th>
+                            <th>Country</th>
+                            <th>deleteAction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of empdata;index as i">
+                            <td>{{i+1}}</td>
+                            <td><input type="radio" name="selectdata" (click)="onRadio(item)"></td>
+                            <td><a [routerLink]="['/details',item.empId]">{{item.empName}} </a></td>
+                            <td>{{item.department}}</td>
+                            <td> <h4><span [ngClass]="{
+                                'badge':true,
+                                'badge-pill':true,
+                                'badge-success':item.status.toLowerCase() === 'active',
+                                'badge-warning':item.status.toLowerCase() === 'inactive',
+                                'badge-danger':item.status.toLowerCase() === 'suspended'
+                            }" style="padding: 8px;" >{{item.status}}</span></h4></td>
+                            <td>{{item.createdDate | date}}</td>
+                            <td>{{item.createdBy}}</td>
+                            <td>{{item.updatedDate | date}}</td>
+                            <td>{{item.updatedBy}}</td>
+                            <td>{{item.country.cName}}</td>
+                            <td>
+                                <mat-icon (click)="onDelete(item.empId)"  aria-hidden="false" aria-label="Example delete_outline icon">delete_outline</mat-icon>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+            <div>
+                <button class="btn-success" (click)="onview()">view all employee</button>
+            </div>
+        </div>
+    </div>
+</div>

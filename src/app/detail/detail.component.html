@@ -1,0 +1,61 @@
+<p>detail works!</p>
+
+<div class="container">
+    <app-header></app-header>
+</div>   
+
+
+
+
+
+
+<br>
+  <div class="container">
+    <div class="row">
+      <div class="col">
+            <div class="center scroll">
+              <div class="card myrgb " style="width:400px">
+                
+                 
+                <div class="card-body ">
+                  <div class="card imgcard center" #imgdiv>
+                    <img [src]="imgurl" [(ngModel)]="imgurl" alt="upload image">
+                    <input type="file" (change)="onImage($event)">
+                  </div>
+                  <h4 class="card-title">{{empobj.empName}} </h4>
+                  <div class="card-text">
+                    <h5 style="text-align: center;">
+                    <label for="">Status:</label> &nbsp;  
+                     <span [ngClass]="{
+                        'badge':true,
+                        'badge-pill':true,
+                        'badge-success':empobj.status.toLowerCase() == 'active',
+                        'badge-warning':empobj.status.toLowerCase()=='inactive',
+                        'badge-danger':empobj.status.toLowerCase()=='suspended'
+                    }" style="padding: 10px;" >{{empobj.status}}</span>
+                
+                </h5> 
+                      <span>Phone No. :: {{empobj.empMob}} </span><br>
+                      <span>Department :: {{empobj.department}} </span><br>
+
+                      <span> <strong>Email :: {{empobj.emailId}} </strong> </span><br>
+                      <span> <strong>Created By :: {{empobj.createdBy}} </strong> </span><br>
+                      <span> <strong>Created Date :: {{empobj.createdDate | date}} </strong> </span><br>
+                      <span> <strong>Updated By :: {{empobj.updatedBy}} </strong> </span><br>
+                      <span> <strong>Upadated Date :: {{empobj.createdDate | date}} </strong> </span><br>
+
+                      <span> <strong>Country Name :: {{empobj.country.cName}} </strong> </span><br>
+                  </div>
+                 
+                 <button class="btn btn-primary"
+                  (click)="OnUpdate()">Update Employee</button> 
+                 <button routerLink="/home" class="btn btn-warning">Home</button>
+
+                 
+          
+            </div>
+            
+      </div>
+
+    </div>
+</div>
